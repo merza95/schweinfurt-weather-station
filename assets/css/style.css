@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   SCHWEINFURT SMART STATION PRO V6
+   Main Design System
+   Premium Smart TV Interface
+   ========================================================================== */
+
+/* ==========================================================================
+   1. ROOT VARIABLES
+   ========================================================================== */
+
+:root {
+    --bg-main: #07111f;
+    --bg-secondary: #0b192a;
+    --bg-card: #10243a;
+    --bg-card-hover: #15304b;
+
+    --cyan: #00d9ff;
+    --cyan-soft: #55e8ff;
+    --blue: #168bff;
+
+    --white: #ffffff;
+    --text-main: #eaf5ff;
+    --text-secondary: #9eb4c9;
+    --text-muted: #718ba3;
+
+    --green: #20d99a;
+    --red: #ff5c70;
+    --yellow: #ffc857;
+    --orange: #ff994d;
+
+    --border: rgba(130, 190, 230, 0.13);
+    --border-active: rgba(0, 217, 255, 0.65);
+
+    --radius-small: 0.6rem;
+    --radius-medium: 1rem;
+    --radius-large: 1.4rem;
+
+    --shadow-card:
+        0 0.6rem 2rem rgba(0, 0, 0, 0.22);
+
+    --shadow-glow:
+        0 0 1.4rem rgba(0, 217, 255, 0.16);
+}
+
+/* ==========================================================================
+   2. RESET
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    font-size: 1.04vw;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 0%,
+            rgba(0, 119, 190, 0.14),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            var(--bg-main),
+            #091827 55%,
+            #07111f
+        );
+
+    color: var(--text-main);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   3. MAIN APP
+   ========================================================================== */
+
+#app {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    padding: 1.4rem 2.4rem 1rem;
+}
+
+/* ==========================================================================
+   4. HEADER
+   ========================================================================== */
+
+.header {
+    min-height: 5.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 2rem;
+
+    border-bottom: 1px solid var(--border);
+
+    padding-bottom: 1rem;
+    margin-bottom: 1.4rem;
+}
+
+.header-left,
+.header-center,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-location {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.header-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.header-time {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   5. SCREEN SYSTEM
+   ========================================================================== */
+
+.screen {
+    display: none;
+
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    flex-direction: column;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 0.3rem 0.2rem 1rem;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+
+    color: var(--white);
+
+    margin-bottom: 1.2rem;
+}
+
+.screen-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+
+    margin-top: -0.8rem;
+    margin-bottom: 1.4rem;
+}
+
+/* ==========================================================================
+   6. MENU
+   ========================================================================== */
+
+.menu-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 1.2rem;
+
+    width: 100%;
+}
+
+.menu-tile {
+    min-height: 9rem;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 1.4rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 58, 88, 0.85),
+            rgba(12, 31, 51, 0.95)
+        );
+
+    box-shadow: var(--shadow-card);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.menu-tile:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-active);
+}
+
+.menu-tile-icon {
+    font-size: 2rem;
+    color: var(--cyan);
+}
+
+.menu-tile-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.menu-tile-description {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   7. WEATHER
+   ========================================================================== */
+
+.weather-main {
+    display: grid;
+
+    grid-template-columns: 1.3fr 1fr;
+
+    gap: 1.4rem;
+
+    margin-bottom: 1.4rem;
+}
+
+.weather-current {
+    min-height: 15rem;
+
+    padding: 1.8rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 69, 108, 0.85),
+            rgba(11, 32, 54, 0.95)
+        );
+
+    box-shadow: var(--shadow-card);
+}
+
+.weather-temperature {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.weather-condition {
+    font-size: 1.3rem;
+    color: var(--cyan-soft);
+}
+
+.weather-feels {
+    margin-top: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.weather-dot {
+    display: inline-block;
+
+    width: 0.65rem;
+    height: 0.65rem;
+
+    border-radius: 50%;
+
+    background: var(--green);
+    margin-right: 0.5rem;
+}
+
+.weather-facts {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0.8rem;
+}
+
+.weather-fact {
+    padding: 1rem;
+
+    border-radius: var(--radius-medium);
+
+    background: rgba(18, 43, 66, 0.9);
+    border: 1px solid var(--border);
+}
+
+.weather-fact-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.weather-fact-value {
+    margin-top: 0.4rem;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   8. FORECAST
+   ========================================================================== */
+
+.forecast-section {
+    margin-top: 1rem;
+}
+
+.forecast-grid {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 0.8rem;
+}
+
+.forecast-card {
+    padding: 1rem;
+
+    text-align: center;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+}
+
+.forecast-card-title {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.forecast-card-icon {
+    font-size: 1.7rem;
+    margin: 0.7rem 0;
+}
+
+.forecast-card-temperature {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   9. CITY SEARCH
+   ========================================================================== */
+
+.city-search {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.6rem;
+
+    margin-bottom: 1.2rem;
+
+    max-width: 38rem;
+}
+
+.city-search input,
+#citySearchInput {
+    width: 100%;
+
+    min-height: 3.2rem;
+
+    padding: 0.8rem 1rem;
+
+    border-radius: var(--radius-medium);
+
+    border: 1px solid var(--border);
+
+    background: rgba(12, 34, 55, 0.95);
+
+    color: var(--white);
+
+    outline: none;
+}
+
+.city-search input::placeholder,
+#citySearchInput::placeholder {
+    color: var(--text-muted);
+}
+
+.city-search-status {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+#citySearchResults {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    max-width: 38rem;
+}
+
+.city-result {
+    width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.3rem;
+
+    text-align: left;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+}
+
+.city-result-name {
+    font-weight: 700;
+    color: var(--white);
+}
+
+.city-result-description {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   10. CALENDAR
+   ========================================================================== */
+
+.calendar-layout {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 1.4rem;
+}
+
+.calendar-container {
+    padding: 1.3rem;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.7rem;
+
+    margin-bottom: 1rem;
+}
+
+.calendar-toolbar button {
+    padding: 0.6rem 1rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    background: #142f49;
+
+    cursor: pointer;
+}
+
+.calendar-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.calendar-grid {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 0.35rem;
+}
+
+.calendar-weekday {
+    text-align: center;
+
+    padding: 0.6rem 0.2rem;
+
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.calendar-day {
+    position: relative;
+
+    min-height: 3.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    background: rgba(25, 51, 75, 0.65);
+}
+
+.calendar-day.outside-month {
+    opacity: 0.3;
+}
+
+.calendar-day.today {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.calendar-day.weekend {
+    color: var(--orange);
+}
+
+.calendar-day.holiday {
+    background: rgba(255, 92, 112, 0.12);
+}
+
+.calendar-holiday-marker {
+    position: absolute;
+
+    bottom: 0.25rem;
+
+    width: 0.35rem;
+    height: 0.35rem;
+
+    border-radius: 50%;
+
+    background: var(--red);
+}
+
+.holiday-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.6rem;
+}
+
+.holiday-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.3rem;
+
+    padding: 0.9rem;
+
+    border-radius: var(--radius-small);
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+
+.holiday-date {
+    color: var(--cyan);
+    font-size: 0.8rem;
+}
+
+.holiday-name {
+    color: var(--white);
+    font-weight: 600;
+}
+
+.holiday-empty {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   11. STOCKS
+   ========================================================================== */
+
+.stocks-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.stock-card {
+    padding: 1.3rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(19, 47, 72, 0.95),
+            rgba(11, 29, 47, 0.95)
+        );
+}
+
+.stock-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.6rem;
+}
+
+.stock-card-title {
+    font-weight: 700;
+}
+
+.stock-category {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.stock-price {
+    font-size: 1.7rem;
+    font-weight: 700;
+
+    margin: 1rem 0 0.5rem;
+}
+
+.stock-change {
+    font-weight: 700;
+}
+
+.stock-change.positive {
+    color: var(--green);
+}
+
+.stock-change.negative {
+    color: var(--red);
+}
+
+.stock-card-footer {
+    margin-top: 1rem;
+
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.stocks-empty {
+    color: var(--text-secondary);
+}
+
+.stocks-status {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   12. FUEL
+   ========================================================================== */
+
+.fuel-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.fuel-card {
+    padding: 1.2rem;
+
+    border-radius: var(--radius-large);
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+}
+
+.fuel-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.8rem;
+}
+
+.fuel-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.fuel-prices {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 0.8rem;
+
+    margin: 1rem 0;
+}
+
+.fuel-price {
+    padding: 0.7rem;
+
+    background: rgba(0, 0, 0, 0.18);
+
+    border-radius: var(--radius-small);
+}
+
+.fuel-price strong {
+    display: block;
+
+    color: var(--cyan);
+
+    font-size: 1.3rem;
+}
+
+.fuel-distance,
+.fuel-card-footer {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.fuel-status {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.station-open {
+    color: var(--green);
+}
+
+.station-closed {
+    color: var(--red);
+}
+
+/* ==========================================================================
+   13. NEWS
+   ========================================================================== */
+
+.news-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.7rem;
+
+    padding: 1.3rem;
+
+    border-radius: var(--radius-large);
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+}
+
+.news-category {
+    color: var(--cyan);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.news-number {
+    color: var(--text-muted);
+}
+
+.news-title {
+    color: var(--white);
+
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.news-description {
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.news-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.7rem;
+
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.news-date {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.news-link {
+    color: var(--cyan);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.news-status,
+.news-empty {
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   14. SETTINGS
+   ========================================================================== */
+
+#settingsContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.2rem;
+
+    width: 100%;
+    max-width: 70rem;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.8rem;
+
+    padding: 1.3rem;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+}
+
+.settings-section-heading {
+    margin-bottom: 0.4rem;
+}
+
+.settings-section-heading h3 {
+    color: var(--cyan);
+
+    font-size: 1.15rem;
+
+    margin-bottom: 0.3rem;
+}
+
+.settings-section-heading p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.setting-row {
+    min-height: 3.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.2rem;
+
+    padding: 0.7rem 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.3rem;
+}
+
+.setting-label strong {
+    color: var(--white);
+    font-size: 0.95rem;
+}
+
+.setting-label span {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.setting-control {
+    min-width: 13rem;
+    max-width: 20rem;
+
+    padding: 0.7rem 0.9rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    background: #102a43;
+
+    color: var(--white);
+}
+
+.setting-switch {
+    position: relative;
+
+    width: 3.4rem;
+    height: 1.8rem;
+
+    flex-shrink: 0;
+}
+
+.setting-switch input {
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+}
+
+.setting-slider {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 2rem;
+
+    background: #35485b;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.setting-slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 1.3rem;
+    height: 1.3rem;
+
+    left: 0.25rem;
+    top: 0.25rem;
+
+    border-radius: 50%;
+
+    background: white;
+
+    transition: transform 0.2s ease;
+}
+
+.setting-switch input:checked + .setting-slider {
+    background: var(--cyan);
+}
+
+.setting-switch input:checked + .setting-slider::before {
+    transform: translateX(1.6rem);
+}
+
+.settings-reset-description {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.settings-button {
+    align-self: flex-start;
+
+    padding: 0.8rem 1.2rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    background: #183b58;
+
+    cursor: pointer;
+}
+
+.settings-reset-button {
+    color: var(--white);
+    border-color: rgba(255, 92, 112, 0.4);
+}
+
+/* ==========================================================================
+   15. BUTTONS
+   ========================================================================== */
+
+button {
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+button:hover {
+    border-color: var(--cyan);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   16. STATUS MESSAGES
+   ========================================================================== */
+
+.status,
+.status-message {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.status-error {
+    color: var(--red);
+}
+
+.status-success {
+    color: var(--green);
+}
+
+.status-warning {
+    color: var(--yellow);
+}
+
+/* ==========================================================================
+   17. FOOTER
+   ========================================================================== */
+
+.footer {
+    min-height: 2.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding-top: 0.7rem;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   18. REMOTE CONTROL FOCUS
+   ========================================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[data-focus]:focus-visible {
+    outline: 0.18rem solid var(--cyan);
+
+    outline-offset: 0.15rem;
+
+    border-color: var(--cyan);
+
+    box-shadow: var(--shadow-glow);
+}
+
+.menu-tile:focus,
+.city-result:focus,
+.stock-card:focus,
+.news-card:focus {
+    outline: 0.18rem solid var(--cyan);
+    outline-offset: 0.15rem;
+
+    border-color: var(--cyan);
+
+    transform: scale(1.025);
+
+    box-shadow: var(--shadow-glow);
+}
+
+/* ==========================================================================
+   19. SCROLLBAR
+   ========================================================================== */
+
+.screen::-webkit-scrollbar {
+    width: 0.45rem;
+}
+
+.screen::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.screen::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.25);
+    border-radius: 1rem;
+}
+
+.screen::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 217, 255, 0.55);
+}
+
+/* ==========================================================================
+   20. ANIMATIONS
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.screen.active {
+    animation: fadeIn 0.25s ease;
+}
+
+.no-fx *,
+.no-fx *::before,
+.no-fx *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* ==========================================================================
+   21. ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+::selection {
+    color: var(--bg-main);
+    background: var(--cyan);
+}

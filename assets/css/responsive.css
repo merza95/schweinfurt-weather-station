@@ -1,0 +1,515 @@
+/* ==========================================================================
+   SCHWEINFURT SMART STATION PRO V6
+   Responsive Layout System
+   Full HD - 4K - Desktop - Tablet - Mobile
+   ========================================================================== */
+
+/* ==========================================================================
+   1. LARGE 4K SCREENS
+   ========================================================================== */
+
+@media (min-width: 2500px) {
+
+    html {
+        font-size: clamp(18px, 0.65vw, 24px);
+    }
+
+    #app {
+        padding: 2rem 3.5rem 1.5rem;
+    }
+
+    .header {
+        min-height: 6rem;
+        margin-bottom: 2rem;
+    }
+
+    .menu-grid {
+        gap: 1.6rem;
+    }
+
+    .menu-tile {
+        min-height: 12rem;
+        padding: 2rem;
+    }
+
+    .weather-main {
+        gap: 2rem;
+    }
+
+    .weather-current {
+        min-height: 19rem;
+        padding: 2.5rem;
+    }
+
+    .weather-temperature {
+        font-size: 5rem;
+    }
+
+    .forecast-grid {
+        gap: 1.2rem;
+    }
+
+    .forecast-card {
+        padding: 1.5rem;
+    }
+
+    .stocks-grid {
+        gap: 1.5rem;
+    }
+
+    .stock-card {
+        padding: 1.8rem;
+    }
+
+    .news-grid {
+        gap: 1.5rem;
+    }
+
+    .news-card {
+        padding: 1.8rem;
+    }
+}
+
+/* ==========================================================================
+   2. FULL HD SCREENS
+   ========================================================================== */
+
+@media (min-width: 1200px) and (max-width: 2499px) {
+
+    html {
+        font-size: clamp(15px, 0.85vw, 21px);
+    }
+
+    #app {
+        padding: 1.4rem 2.4rem 1rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stocks-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   3. SMALL DESKTOP AND LAPTOP
+   ========================================================================== */
+
+@media (min-width: 901px) and (max-width: 1199px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    #app {
+        padding: 1.2rem 1.5rem 0.8rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .menu-tile {
+        min-height: 8rem;
+    }
+
+    .weather-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stocks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fuel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-layout {
+        grid-template-columns: 1.3fr 1fr;
+    }
+}
+
+/* ==========================================================================
+   4. TABLETS
+   ========================================================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    #app {
+        min-height: 100vh;
+        height: auto;
+
+        overflow: visible;
+
+        padding: 1rem;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .header-time {
+        font-size: 1.4rem;
+    }
+
+    .screen {
+        min-height: 65vh;
+        overflow: visible;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .weather-main {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stocks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fuel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #settingsContent {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   5. MOBILE DEVICES
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        height: auto;
+        min-height: 100%;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #app {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+
+        overflow: visible;
+
+        padding: 0.8rem;
+    }
+
+    .header {
+        min-height: auto;
+
+        flex-wrap: wrap;
+
+        gap: 0.8rem;
+
+        padding-bottom: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .header-left,
+    .header-center,
+    .header-right {
+        gap: 0.5rem;
+    }
+
+    .header-location {
+        font-size: 1.1rem;
+    }
+
+    .header-time {
+        font-size: 1.3rem;
+    }
+
+    .header-date {
+        font-size: 0.75rem;
+    }
+
+    .screen {
+        min-height: 60vh;
+
+        overflow: visible;
+
+        padding: 0.2rem 0 1rem;
+    }
+
+    .screen-title {
+        font-size: 1.4rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .menu-tile {
+        min-height: 7rem;
+        padding: 0.9rem;
+    }
+
+    .menu-tile-icon {
+        font-size: 1.6rem;
+    }
+
+    .menu-tile-title {
+        font-size: 0.95rem;
+    }
+
+    .menu-tile-description {
+        font-size: 0.7rem;
+    }
+
+    .weather-main {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .weather-current {
+        min-height: 12rem;
+        padding: 1.2rem;
+    }
+
+    .weather-temperature {
+        font-size: 3.5rem;
+    }
+
+    .weather-condition {
+        font-size: 1.1rem;
+    }
+
+    .weather-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .weather-fact {
+        padding: 0.8rem;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forecast-card {
+        padding: 0.8rem;
+    }
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .calendar-container {
+        padding: 0.8rem;
+    }
+
+    .calendar-day {
+        min-height: 2.6rem;
+    }
+
+    .calendar-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .stocks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fuel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .setting-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .setting-control {
+        width: 100%;
+        max-width: none;
+    }
+
+    .settings-button {
+        width: 100%;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+/* ==========================================================================
+   6. VERY SMALL MOBILE SCREENS
+   ========================================================================== */
+
+@media (max-width: 360px) {
+
+    html {
+        font-size: 13px;
+    }
+
+    #app {
+        padding: 0.6rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .calendar-day {
+        min-height: 2.2rem;
+    }
+
+    .calendar-weekday {
+        font-size: 0.7rem;
+    }
+}
+
+/* ==========================================================================
+   7. TV LANDSCAPE OPTIMIZATION
+   ========================================================================== */
+
+@media (min-width: 1200px) and (orientation: landscape) {
+
+    body {
+        overflow: hidden;
+    }
+
+    #app {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .screen {
+        min-height: 0;
+    }
+
+    .menu-tile {
+        min-height: 8rem;
+    }
+}
+
+/* ==========================================================================
+   8. TV REMOTE AND TOUCH TARGETS
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+
+    button,
+    select,
+    input,
+    .menu-tile,
+    .city-result {
+        min-height: 2.7rem;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    .menu-tile:focus-visible,
+    .city-result:focus-visible {
+        outline: 0.2rem solid var(--cyan);
+        outline-offset: 0.2rem;
+    }
+}
+
+/* ==========================================================================
+   9. LANDSCAPE SMALL SCREENS
+   ========================================================================== */
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    #app {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .header {
+        min-height: 3.5rem;
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .weather-current {
+        min-height: 9rem;
+    }
+
+    .menu-tile {
+        min-height: 6rem;
+        padding: 0.8rem;
+    }
+
+    .screen-title {
+        margin-bottom: 0.7rem;
+    }
+
+    .footer {
+        min-height: 2rem;
+        padding-top: 0.4rem;
+    }
+}
