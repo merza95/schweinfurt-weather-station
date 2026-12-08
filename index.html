@@ -1,1 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
 
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#071426"
+    >
+
+    <meta
+        name="description"
+        content="SCHWEINFURT SMART STATION PRO V6"
+    >
+
+    <title>SCHWEINFURT SMART STATION PRO V6</title>
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/responsive.css"
+    >
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header id="header">
+
+        <div class="brand">
+
+            <div class="brand-icon">◈</div>
+
+            <div class="brand-text">
+
+                <h1>SMART STATION</h1>
+
+                <span>PRO WEATHER SYSTEM V6</span>
+
+            </div>
+
+        </div>
+
+        <div class="header-center">
+
+            <span id="headerLocation">
+                SCHWEINFURT
+            </span>
+
+        </div>
+
+        <div class="header-info">
+
+            <div id="date">
+                --
+            </div>
+
+            <div id="time">
+                --:--
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================================
+         MAIN
+         ================================================== -->
+
+    <main id="main">
+
+
+        <!-- ==============================================
+             MAIN MENU
+             ============================================== -->
+
+        <section
+            id="screen-menu"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    SMART STATION
+                </span>
+
+                <h2>Hauptmenü</h2>
+
+                <p>
+                    Willkommen bei Ihrer intelligenten Wetterstation.
+                </p>
+
+            </div>
+
+            <div
+                id="menuGrid"
+                class="menu-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ==============================================
+             WEATHER
+             ============================================== -->
+
+        <section
+            id="screen-wetter"
+            class="screen active"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    LIVE WEATHER
+                </span>
+
+                <h2>Wetter</h2>
+
+            </div>
+
+
+            <!-- CITY SEARCH -->
+
+            <div class="city-search-panel">
+
+                <label for="citySearchInput">
+                    Stadt suchen
+                </label>
+
+                <input
+                    type="search"
+                    id="citySearchInput"
+                    placeholder="Stadtname eingeben ..."
+                    autocomplete="off"
+                >
+
+                <div
+                    id="citySearchStatus"
+                    class="city-search-status"
+                    aria-live="polite"
+                ></div>
+
+                <div
+                    id="citySearchResults"
+                    class="city-search-results"
+                ></div>
+
+            </div>
+
+
+            <!-- CURRENT WEATHER -->
+
+            <div class="weather-main">
+
+                <div class="weather-temperature">
+
+                    <div id="wxTemp">
+                        --°
+                    </div>
+
+                    <div id="wxCond">
+                        Wetterdaten werden geladen ...
+                    </div>
+
+                    <div class="weather-feels">
+
+                        Gefühlt:
+
+                        <span id="wxFeels">
+                            --°
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="wxDot"
+                    class="weather-indicator"
+                ></div>
+
+            </div>
+
+
+            <!-- WEATHER FACTS -->
+
+            <div
+                id="wxFacts"
+                class="weather-facts"
+            ></div>
+
+
+            <!-- HOURLY FORECAST -->
+
+            <div class="weather-section">
+
+                <h3>Stündliche Vorhersage</h3>
+
+                <div
+                    id="wxHours"
+                    class="weather-hours"
+                ></div>
+
+            </div>
+
+
+            <!-- DAILY FORECAST -->
+
+            <div class="weather-section">
+
+                <h3>7-Tage-Vorhersage</h3>
+
+                <div
+                    id="wxDays"
+                    class="weather-days"
+                ></div>
+
+            </div>
+
+
+            <!-- WEATHER STATUS -->
+
+            <div
+                id="wxStatus"
+                class="weather-status"
+                aria-live="polite"
+            >
+                Warte auf Wetterdaten ...
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             CALENDAR
+             ============================================== -->
+
+        <section
+            id="screen-kalender"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    DATE & HOLIDAYS
+                </span>
+
+                <h2>Kalender und Feiertage</h2>
+
+            </div>
+
+            <div class="calendar-toolbar">
+
+                <button
+                    type="button"
+                    id="calendarPrevious"
+                    data-focus
+                    aria-label="Vorheriger Monat"
+                >
+                    ◀
+                </button>
+
+                <h3 id="calendarTitle">
+                    Monat Jahr
+                </h3>
+
+                <button
+                    type="button"
+                    id="calendarNext"
+                    data-focus
+                    aria-label="Nächster Monat"
+                >
+                    ▶
+                </button>
+
+                <button
+                    type="button"
+                    id="calendarToday"
+                    data-focus
+                >
+                    Heute
+                </button>
+
+            </div>
+
+            <div
+                id="calendarGrid"
+                class="calendar-grid"
+            ></div>
+
+            <div class="holiday-panel">
+
+                <h3>Feiertage</h3>
+
+                <div id="holidayList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             STOCK MARKET
+             ============================================== -->
+
+        <section
+            id="screen-boerse"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    FINANCIAL MARKETS
+                </span>
+
+                <h2>Börse und Märkte</h2>
+
+            </div>
+
+            <div
+                id="stocksStatus"
+                class="stocks-status"
+                aria-live="polite"
+            >
+                Marktdaten werden geladen ...
+            </div>
+
+            <div
+                id="stocksGrid"
+                class="stocks-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ==============================================
+             FUEL PRICES
+             ============================================== -->
+
+        <section
+            id="screen-tankstellen"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    FUEL INFORMATION
+                </span>
+
+                <h2>Tankstellen und Preise</h2>
+
+            </div>
+
+            <div
+                id="fuelStatus"
+                class="fuel-status"
+                aria-live="polite"
+            >
+                Tankstellendaten werden geladen ...
+            </div>
+
+            <div
+                id="fuelGrid"
+                class="fuel-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ==============================================
+             NEWS
+             ============================================== -->
+
+        <section
+            id="screen-nachrichten"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    GERMANY & WORLD
+                </span>
+
+                <h2>Nachrichten</h2>
+
+            </div>
+
+            <div
+                id="newsStatus"
+                class="news-status"
+                aria-live="polite"
+            >
+                Nachrichten werden geladen ...
+            </div>
+
+            <div
+                id="newsGrid"
+                class="news-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SETTINGS
+             ============================================== -->
+
+        <section
+            id="screen-einstellungen"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    SYSTEM CONFIGURATION
+                </span>
+
+                <h2>Einstellungen</h2>
+
+            </div>
+
+            <div
+                id="settingsContent"
+                class="settings-content"
+            ></div>
+
+        </section>
+
+
+        <!-- ==============================================
+             ABOUT
+             ============================================== -->
+
+        <section
+            id="screen-ueber"
+            class="screen"
+        >
+
+            <div class="screen-heading">
+
+                <span class="eyebrow">
+                    SYSTEM INFORMATION
+                </span>
+
+                <h2>Über die Station</h2>
+
+            </div>
+
+            <div class="about-panel">
+
+                <h3>SCHWEINFURT SMART STATION PRO</h3>
+
+                <p>
+                    Intelligente Informations- und Wetterstation.
+                </p>
+
+                <p>
+                    Version 6.0
+                </p>
+
+                <p>
+                    Datenquellen: Open-Meteo und weitere externe Dienste.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==================================================
+         FOOTER
+         ================================================== -->
+
+    <footer id="footer">
+
+        <div>
+            SCHWEINFURT SMART STATION PRO
+        </div>
+
+        <div>
+            V6.0
+        </div>
+
+    </footer>
+
+
+</div>
+
+
+<!-- ======================================================
+     APPLICATION ENTRY
+     ====================================================== -->
+
+<script
+    type="module"
+    src="assets/js/app.js"
+></script>
+
+</body>
+</html>
