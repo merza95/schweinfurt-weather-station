@@ -13,7 +13,7 @@
    - Focus memory
    - Spatial navigation
    - Search input protection
-   - Smart focus management
+   - Smart focus management & auto-scroll
    ========================================================================== */
 
 
@@ -207,7 +207,7 @@ function rememberFocus(screen, element) {
 
 
 /* ==========================================================================
-   8. SAFE FOCUS
+   8. SAFE FOCUS + AUTO SCROLL
    ========================================================================== */
 
 export function focusElement(element) {
@@ -242,6 +242,18 @@ export function focusElement(element) {
         }
     }
 
+    try {
+
+        element.scrollIntoView({
+            behavior: 'auto',
+            block: 'center',
+            inline: 'nearest'
+        });
+
+    } catch {
+        // Fallback for older TV browsers
+    }
+
     return document.activeElement === element;
 }
 
@@ -266,11 +278,6 @@ export function focusScreen(screen) {
 
     const elements = getFocusableElements(screen);
 
-    /*
-       No selectable elements:
-       Focus the screen itself.
-    */
-
     if (!elements.length) {
 
         screen.setAttribute(
@@ -293,11 +300,6 @@ export function focusScreen(screen) {
         return true;
     }
 
-
-    /*
-       Restore previous focus.
-    */
-
     const previous = lastFocused.get(screen);
 
     if (
@@ -307,14 +309,6 @@ export function focusScreen(screen) {
 
         return focusElement(previous);
     }
-
-
-    /*
-       Preferred focus order:
-       1. autofocus
-       2. data-focus
-       3. first available element
-    */
 
     const preferred =
 
@@ -368,12 +362,6 @@ function navigate(direction) {
 
     let current = document.activeElement;
 
-
-    /*
-       If current focus is outside the active screen,
-       focus the screen first.
-    */
-
     if (!elements.includes(current)) {
 
         focusScreen(screen);
@@ -385,7 +373,6 @@ function navigate(direction) {
         }
     }
 
-
     const currentRect = current.getBoundingClientRect();
 
     const currentX =
@@ -396,11 +383,9 @@ function navigate(direction) {
         currentRect.top +
         currentRect.height / 2;
 
-
     let bestElement = null;
 
     let bestScore = Infinity;
-
 
     for (const candidate of elements) {
 
@@ -422,11 +407,9 @@ function navigate(direction) {
 
         const dy = y - currentY;
 
-
         let primary;
 
         let secondary;
-
 
         switch (direction) {
 
@@ -442,7 +425,6 @@ function navigate(direction) {
 
                 break;
 
-
             case 'down':
 
                 if (dy <= 1) {
@@ -454,7 +436,6 @@ function navigate(direction) {
                 secondary = Math.abs(dx);
 
                 break;
-
 
             case 'left':
 
@@ -468,7 +449,6 @@ function navigate(direction) {
 
                 break;
 
-
             case 'right':
 
                 if (dx <= 1) {
@@ -481,24 +461,14 @@ function navigate(direction) {
 
                 break;
 
-
             default:
 
                 continue;
 
         }
 
-
-        /*
-           Spatial score:
-           Primary distance has priority.
-           Secondary distance helps choose
-           the closest element in the same direction.
-        */
-
         const score =
             primary + secondary * 2.2;
-
 
         if (score < bestScore) {
 
@@ -509,7 +479,6 @@ function navigate(direction) {
         }
 
     }
-
 
     if (bestElement) {
 
@@ -559,11 +528,6 @@ function inputOwnsArrow(event) {
         return false;
     }
 
-    /*
-       Left and Right arrows must remain available
-       for moving the text cursor.
-    */
-
     if (
         event.key === 'ArrowLeft' ||
         event.key === 'ArrowRight' ||
@@ -589,18 +553,9 @@ function handleOK(event) {
         return;
     }
 
-    /*
-       Text fields must keep their native behavior.
-    */
-
     if (isTextInput(element)) {
         return;
     }
-
-
-    /*
-       Native buttons and links already support Enter.
-    */
 
     if (
         element.tagName === 'BUTTON' ||
@@ -608,11 +563,6 @@ function handleOK(event) {
     ) {
         return;
     }
-
-
-    /*
-       Custom selectable elements.
-    */
 
     if (element.hasAttribute('data-focus')) {
 
@@ -636,23 +586,12 @@ function dispatchBack(event) {
 
     const activeElement = document.activeElement;
 
-
-    /*
-       Backspace must work normally inside text fields.
-       This allows the user to delete search text.
-    */
-
     if (
         event.key === 'Backspace' &&
         isTextInput(activeElement)
     ) {
         return;
     }
-
-
-    /*
-       Prevent repeated Back events.
-    */
 
     const now = Date.now();
 
@@ -667,11 +606,9 @@ function dispatchBack(event) {
 
     lastBackTime = now;
 
-
     event.preventDefault();
 
     event.stopPropagation();
-
 
     if (typeof backCallback === 'function') {
 
@@ -690,11 +627,6 @@ function onKeyDown(event) {
 
     const direction = getDirection(event);
 
-
-    /*
-       ARROW KEYS
-    */
-
     if (direction) {
 
         if (inputOwnsArrow(event)) {
@@ -702,11 +634,6 @@ function onKeyDown(event) {
         }
 
         const moved = navigate(direction);
-
-        /*
-           Prevent page scrolling even when there is
-           no selectable element in that direction.
-        */
 
         event.preventDefault();
 
@@ -718,11 +645,6 @@ function onKeyDown(event) {
 
         return;
     }
-
-
-    /*
-       BACK BUTTON
-    */
 
     if (
 
@@ -737,11 +659,6 @@ function onKeyDown(event) {
         return;
     }
 
-
-    /*
-       OK BUTTON
-    */
-
     if (
 
         OK_KEYS.includes(event.key) ||
@@ -749,10 +666,6 @@ function onKeyDown(event) {
         OK_CODES.includes(event.keyCode)
 
     ) {
-
-        /*
-           Space should not activate random elements.
-        */
 
         if (
             event.key === ' ' &&
@@ -830,16 +743,11 @@ function onClick(event) {
 
 export function initNavigation(options = {}) {
 
-    /*
-       Avoid duplicate event listeners.
-    */
-
     if (initialized) {
 
         destroyNavigation();
 
     }
-
 
     getScreenCallback =
 
@@ -849,7 +757,6 @@ export function initNavigation(options = {}) {
 
             : null;
 
-
     backCallback =
 
         typeof options.onBack === 'function'
@@ -858,13 +765,11 @@ export function initNavigation(options = {}) {
 
             : null;
 
-
     lastFocused = new WeakMap();
 
     lastBackTime = 0;
 
     initialized = true;
-
 
     document.addEventListener(
         'keydown',
@@ -872,19 +777,16 @@ export function initNavigation(options = {}) {
         true
     );
 
-
     document.addEventListener(
         'focusin',
         onFocusIn
     );
-
 
     document.addEventListener(
         'click',
         onClick,
         true
     );
-
 
     console.info(
         '[Navigation] Remote navigation initialized.'
@@ -905,26 +807,22 @@ export function destroyNavigation() {
         return;
     }
 
-
     document.removeEventListener(
         'keydown',
         onKeyDown,
         true
     );
 
-
     document.removeEventListener(
         'focusin',
         onFocusIn
     );
-
 
     document.removeEventListener(
         'click',
         onClick,
         true
     );
-
 
     currentScreen = null;
 
@@ -938,7 +836,6 @@ export function destroyNavigation() {
 
     initialized = false;
 
-
     console.info(
         '[Navigation] Remote navigation destroyed.'
     );
@@ -950,3 +847,4 @@ export function destroyNavigation() {
    END OF navigation.js
    SCHWEINFURT SMART STATION PRO V6
    ========================================================================== */
+```[cite: 9, 11]
