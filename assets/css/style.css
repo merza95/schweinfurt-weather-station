@@ -1210,7 +1210,10 @@ textarea:focus-visible,
 }
 ```[cite: 2, 11]
 
-### 2. `assets/css/responsive.css` (كامل)
+---
+
+### 2. `assets/css/responsive.css`
+
 ```css
 /* ==========================================================================
    SCHWEINFURT SMART STATION PRO V6
@@ -1779,7 +1782,10 @@ textarea:focus-visible,
 }
 ```[cite: 1, 11]
 
-### 3. `assets/js/navigation.js` (كامل)
+---
+
+### 3. `assets/js/navigation.js`
+
 ```js
 /* ==========================================================================
    navigation.js
@@ -2604,5 +2610,3 @@ export function destroyNavigation() {
    SCHWEINFURT SMART STATION PRO V6
    ========================================================================== */
 ```[cite: 9, 11]
-
-بعد لصق الملفات الثلاثة وحفظها في GitHub، انتظر اكتمال نشر GitHub Pages ثم امسح كاش متصفح Silk على Fire TV Stick وأعد التحميل.
